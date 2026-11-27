@@ -1,297 +1,592 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AIZ AI — Ingliz tilini AIZ bilan o'rganing</title>
-<meta name="description" content="AIZ AI — o'zbek tilida sun'iy intellekt yordamida ingliz tilini o'rganish, gapirish va mashq qilish.">
-<style>
-:root{--bg:#f2f6f4;--card:#fff;--ink:#12262b;--mute:#5d7378;--line:#d5e0dd;--teal:#0e7c86;--teal-d:#0a5d65;--sun:#e8a33d;--bad:#c0392b;--ok:#2a8f5a;--me:#0e7c86;--me-t:#fff;--ai:#e4eeeb}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1a1d;--card:#142529;--ink:#e6f0ee;--mute:#8fa8ac;--line:#25393d;--teal:#3fb6c1;--teal-d:#6fd0d9;--sun:#f0b655;--bad:#e5695b;--ok:#4fc787;--me:#1c7f89;--me-t:#fff;--ai:#1c3236}}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}
-header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card)}
-.logo{font:800 22px/1 Georgia,serif;letter-spacing:.5px}
-.logo b{color:var(--teal)}.logo i{color:var(--sun);font-style:normal}
-header .sp{flex:1}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:var(--teal);color:#fff;font-weight:600}
-button:hover{background:var(--teal-d)}
-button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-button.ghost:hover{background:var(--ai)}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
-nav{display:flex;gap:6px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto}
-nav button{background:transparent;color:var(--mute);padding:8px 14px;white-space:nowrap}
-nav button.on{background:var(--ai);color:var(--ink)}
-main{flex:1;min-height:0;display:flex;flex-direction:column;max-width:760px;width:100%;margin:0 auto}
-section{display:none;flex:1;min-height:0;flex-direction:column}
-section.on{display:flex}
-#msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.m{max-width:85%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
-.m.u{align-self:flex-end;background:var(--me);color:var(--me-t);border-bottom-right-radius:4px}
-.m.a{align-self:flex-start;background:var(--ai);border-bottom-left-radius:4px}
-.m .sp2{display:inline-block;margin-top:6px;font-size:13px;padding:3px 9px;background:var(--card);color:var(--teal);border:1px solid var(--line)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 8px}
-.chips button{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;font-size:14px;padding:6px 12px}
-.bar{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0));background:var(--card);border-top:1px solid var(--line)}
-textarea,input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
-.bar textarea{resize:none;height:44px}
-.pad{padding:20px 16px;overflow-y:auto;flex:1}
-.fc{background:var(--card);border:1px solid var(--line);border-radius:18px;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;user-select:none}
-.fc .w{font:700 34px/1.2 Georgia,serif}
-.fc .t{font-size:26px;color:var(--teal);font-weight:600}
-.fc .h{color:var(--mute);font-size:14px;margin-top:10px}
-.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.row button{flex:1}
-.cnt{color:var(--mute);font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between}
-.q{font:700 28px/1.2 Georgia,serif;text-align:center;margin:14px 0 18px}
-.opt{display:block;width:100%;text-align:left;margin-bottom:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500}
-.opt:hover{background:var(--ai)}
-.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
-.opt.no{background:var(--bad);color:#fff;border-color:var(--bad)}
-.big{font:800 54px/1 Georgia,serif;text-align:center;color:var(--teal);margin:24px 0 8px}
-dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);max-width:460px;width:calc(100% - 28px);padding:20px}
-dialog::backdrop{background:rgba(0,0,0,.5)}
-label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}
-.note{color:var(--mute);font-size:13px;margin-top:10px}
-.dots span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--mute);animation:b 1s infinite}
-.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
-@keyframes b{50%{opacity:.2}}
-@media(prefers-reduced-motion:reduce){.dots span{animation:none}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIZ AI — Live IELTS Speaking Partner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #09090b; color: #fafafa; }
+    .orb-glow {
+      box-shadow: 0 0 60px rgba(99, 102, 241, 0.35), inset 0 0 30px rgba(168, 85, 247, 0.35);
+      transition: all 0.4s ease;
+    }
+    .orb-listening {
+      box-shadow: 0 0 80px rgba(16, 185, 129, 0.55), inset 0 0 40px rgba(52, 211, 153, 0.45);
+      transform: scale(1.07);
+    }
+    .orb-speaking {
+      box-shadow: 0 0 90px rgba(139, 92, 246, 0.65), inset 0 0 45px rgba(59, 130, 246, 0.55);
+      animation: pulse-orb 1.4s infinite ease-in-out;
+    }
+    .orb-thinking {
+      box-shadow: 0 0 70px rgba(245, 158, 11, 0.5);
+      animation: spin-slow 3s linear infinite;
+    }
+    @keyframes pulse-orb {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+    @keyframes spin-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+  </style>
 </head>
-<body>
-<header>
-  <div class="logo">AIZ <b>A</b><i>I</i></div>
-  <div class="sp"></div>
-  <button class="ghost" id="setBtn" aria-label="Sozlamalar">Sozlamalar</button>
-</header>
-<nav id="nav">
-  <button data-t="chat" class="on">Suhbat</button>
-  <button data-t="cards">So'zlar</button>
-  <button data-t="quiz">Test</button>
-</nav>
-<main>
-  <section id="chat" class="on">
-    <div id="msgs"></div>
-    <div class="chips" id="chips"></div>
-    <div class="bar">
-      <button class="ghost" id="mic" aria-label="Gapirish">Mikrofon</button>
-      <textarea id="inp" placeholder="Inglizcha yoki o'zbekcha yozing..." rows="1"></textarea>
-      <button id="send">Yuborish</button>
-    </div>
-  </section>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-indigo-500 selection:text-white">
 
-  <section id="cards">
-    <div class="pad">
-      <div class="cnt"><span id="cNum"></span><span id="cKnown"></span></div>
-      <div class="fc" id="fc" tabindex="0" role="button" aria-label="Kartani aylantirish"></div>
-      <div class="row">
-        <button class="ghost" id="cSay">Eshitish</button>
-        <button class="ghost" id="cAgain">Yana ko'rsat</button>
-        <button id="cKnow">Bildim</button>
+  <!-- Top Navigation -->
+  <header class="w-full border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-emerald-400 flex items-center justify-center font-extrabold text-white shadow-lg">
+          A
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-lg tracking-tight">AIZ AI</h1>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">IELTS LIVE</span>
+          </div>
+          <p class="text-xs text-zinc-400">Real-Time AI Speaking Examiner</p>
+        </div>
+      </div>
+
+      <!-- IELTS Parts Selector -->
+      <div class="flex items-center bg-zinc-900 p-1 rounded-xl border border-zinc-800">
+        <button onclick="setPart('part1')" id="btn-part1" class="part-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">Part 1</button>
+        <button onclick="setPart('part2')" id="btn-part2" class="part-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">Part 2</button>
+        <button onclick="setPart('part3')" id="btn-part3" class="part-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">Part 3</button>
+        <button onclick="setPart('free')" id="btn-free" class="part-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">Free Talk</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleExamMode()" id="exam-mode-btn" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-zinc-700 transition">
+          👁️ Matn: Ochiq
+        </button>
+        <button onclick="evaluateSession()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25 transition">
+          📊 Band Score
+        </button>
+        <button onclick="openSettings()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-900 border border-zinc-700 hover:bg-zinc-800 text-white transition flex items-center gap-1.5">
+          <span>🔑</span> <span id="api-status-label">API Kalit</span>
+        </button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section id="quiz">
-    <div class="pad" id="qBox"></div>
-  </section>
-</main>
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
 
-<dialog id="dlg">
-  <h2 style="margin:0 0 4px;font-family:Georgia,serif">Sozlamalar</h2>
-  <p class="note" style="margin-top:0">Suhbat uchun o'zingizning AI kalitingiz kerak. Kalit faqat shu qurilmadagi brauzeringizda saqlanadi va kodga yozilmaydi.</p>
-  <label for="prov">Xizmat</label>
-  <select id="prov">
-    <option value="anthropic">Anthropic (Claude)</option>
-    <option value="openai">OpenAI-mos (OpenAI, Groq, OpenRouter...)</option>
-  </select>
-  <label for="key">API kalit</label>
-  <input id="key" type="password" autocomplete="off" placeholder="sk-...">
-  <label for="model">Model</label>
-  <input id="model" placeholder="claude-sonnet-4-6">
-  <div id="urlWrap">
-    <label for="url">API manzil (OpenAI-mos uchun)</label>
-    <input id="url" placeholder="https://api.openai.com/v1/chat/completions">
+    <!-- Left / Center: Interactive Voice Orb -->
+    <section class="lg:col-span-7 flex flex-col items-center justify-center text-center py-6">
+      
+      <!-- Part 2 Cue Card (Hidden unless Part 2 selected) -->
+      <div id="cue-card-box" class="hidden w-full max-w-md mb-6 p-4 rounded-2xl bg-zinc-900/90 border border-indigo-500/30 text-left shadow-xl">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Part 2 Cue Card</span>
+          <div class="flex items-center gap-2">
+            <span id="timer-display" class="text-xs font-mono bg-zinc-950 px-2.5 py-1 rounded-lg border border-zinc-800 text-amber-400">01:00</span>
+            <button onclick="startCueTimer(60)" class="text-[11px] px-2 py-1 rounded bg-zinc-800 hover:bg-zinc-700">1m Prep</button>
+            <button onclick="startCueTimer(120)" class="text-[11px] px-2 py-1 rounded bg-indigo-600 hover:bg-indigo-500">2m Speak</button>
+          </div>
+        </div>
+        <p id="cue-card-topic" class="text-sm font-semibold text-white mb-2">Describe a piece of technology that you find useful in your daily life.</p>
+        <ul class="text-xs text-zinc-400 space-y-1 list-disc list-inside">
+          <li>What this technology is</li>
+          <li>When you started using it</li>
+          <li>How often you use it</li>
+          <li>And explain why it is so useful to you</li>
+        </ul>
+        <button onclick="newCueCard()" class="mt-3 text-xs text-indigo-400 hover:underline">↻ Boshqa mavzu tanlash</button>
+      </div>
+
+      <!-- Status Pill -->
+      <div class="mb-6 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800">
+        <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span>
+        <span id="status-text" class="text-xs font-medium text-zinc-300">Suhbatni boshlashga tayyor</span>
+      </div>
+
+      <!-- The Voice Orb -->
+      <div class="relative flex items-center justify-center my-4">
+        <div id="voice-orb" onclick="toggleLiveCall()" class="cursor-pointer w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-gradient-to-tr from-indigo-600 via-purple-600 to-emerald-500 p-1 orb-glow flex items-center justify-center select-none">
+          <div class="w-full h-full rounded-full bg-zinc-950/85 backdrop-blur-xl flex flex-col items-center justify-center p-4">
+            <span id="orb-icon" class="text-4xl mb-2">🎙️</span>
+            <span id="orb-label" class="text-sm font-semibold text-white">Boshlash</span>
+            <span id="orb-sub" class="text-[11px] text-zinc-400 mt-0.5">Bosib gapiring</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Interim Speech Caption -->
+      <div class="min-h-[44px] max-w-md mt-4 px-4">
+        <p id="live-interim" class="text-sm italic text-emerald-400/90"></p>
+      </div>
+
+      <!-- Call Action Buttons -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+        <button id="call-btn" onclick="toggleLiveCall()" class="px-6 py-3 rounded-2xl font-semibold text-sm bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-lg shadow-indigo-500/25 transition flex items-center gap-2">
+          <span>📞</span> <span id="call-btn-text">Jonli Suhbatni Boshlash</span>
+        </button>
+        <button onclick="stopSpeaking()" class="px-4 py-3 rounded-2xl font-medium text-sm bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-300 transition" title="AI ovozini to'xtatish">
+          ⏹️ To'xtatish
+        </button>
+        <button onclick="resetChat()" class="px-4 py-3 rounded-2xl font-medium text-sm bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-300 transition" title="Suhbatni tozalash">
+          🔄 Yangilash
+        </button>
+      </div>
+    </section>
+
+    <!-- Right: Live Transcript & Text Fallback -->
+    <section class="lg:col-span-5 bg-zinc-900/60 border border-zinc-800/90 rounded-3xl flex flex-col h-[520px] shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-zinc-800 flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Live Transcript</span>
+        <span id="msg-count" class="text-xs text-zinc-500">0 xabar</span>
+      </div>
+
+      <!-- Messages Feed -->
+      <div id="chat-feed" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm">
+        <div class="p-3.5 rounded-2xl bg-zinc-800/70 border border-zinc-700/50 text-zinc-200">
+          <div class="text-[11px] font-bold text-indigo-400 mb-1">AIZ AI (Examiner)</div>
+          Hello! I'm AIZ AI, your IELTS Speaking examiner. Click <b>"Jonli Suhbatni Boshlash"</b> or type below whenever you're ready!
+        </div>
+      </div>
+
+      <!-- Text Input Fallback -->
+      <form onsubmit="handleTextSubmit(event)" class="p-3 border-t border-zinc-800 bg-zinc-950/60 flex items-center gap-2">
+        <input id="text-input" type="text" placeholder="Yoki bu yerga yozing..." class="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition">
+          ➤
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Band Score Modal -->
+  <div id="score-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">📊 IELTS Speaking Evaluation</h2>
+        <button onclick="closeScoreModal()" class="text-zinc-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div id="score-content" class="text-sm text-zinc-300 space-y-3 max-h-[65vh] overflow-y-auto leading-relaxed">
+        Tahlil qilinmoqda...
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button onclick="closeScoreModal()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">Yopish</button>
+      </div>
+    </div>
   </div>
-  <label for="lvl">Daraja</label>
-  <select id="lvl"><option>A1</option><option>A2</option><option>B1</option><option>B2</option></select>
-  <div class="row"><button class="ghost" id="clr">Suhbatni tozalash</button><button id="save">Saqlash</button></div>
-  <p class="note">So'zlar va Test bo'limlari kalitsiz ham ishlaydi.</p>
-</dialog>
 
-<script>
-(function(){
-"use strict";
-var $=function(s){return document.querySelector(s)};
-var store={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  <!-- Settings / API Modal -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-white">🔑 AIZ AI Sozlamalari</h2>
+        <button onclick="closeSettings()" class="text-zinc-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div class="space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Google Gemini API Kalit</label>
+          <input id="api-key-input" type="password" placeholder="AIzaSy..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-indigo-500" />
+          <p class="text-[11px] text-zinc-500 mt-1">Kalit faqat sizning brauzeringizda (localStorage) saqlanadi. <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-indigo-400 underline">Bepul kalit olish</a></p>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1.5">AI Ovoz Tezligi (Speech Rate)</label>
+          <input id="voice-rate" type="range" min="0.8" max="1.3" step="0.05" value="1.0" class="w-full accent-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Examiner Aksenti / Ovozi</label>
+          <select id="voice-select" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-white focus:outline-none"></select>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2">
+        <button onclick="closeSettings()" class="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-300 text-sm">Bekor qilish</button>
+        <button onclick="saveSettings()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">Saqlash</button>
+      </div>
+    </div>
+  </div>
 
-/* ---------- Tabs ---------- */
-document.getElementById("nav").addEventListener("click",function(e){
-  var t=e.target.dataset.t;if(!t)return;
-  document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b===e.target)});
-  document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===t)});
-  if(t==="quiz"&&!qState)newQuiz();
-});
+  <script>
+    // State
+    let apiKey = localStorage.getItem('aiz_gemini_key') || '';
+    let currentPart = 'part1';
+    let isCallActive = false;
+    let isListening = false;
+    let isSpeaking = false;
+    let examMode = false;
+    let conversation = [];
+    let timerInterval = null;
 
-/* ---------- Speech ---------- */
-function say(txt){
-  if(!window.speechSynthesis)return;
-  speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(txt);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u);
-}
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-$("#mic").onclick=function(){
-  if(!SR){alert("Brauzeringiz ovozli kiritishni qo'llamaydi. Chrome yoki Safari'da urinib ko'ring.");return}
-  var r=new SR();r.lang="en-US";r.interimResults=false;
-  $("#mic").textContent="Tinglayman...";
-  r.onresult=function(e){$("#inp").value=e.results[0][0].transcript};
-  r.onend=function(){$("#mic").textContent="Mikrofon"};
-  r.onerror=function(){$("#mic").textContent="Mikrofon"};
-  r.start();
-};
+    const cueCards = [
+      "Describe a piece of technology that you find useful in your daily life.",
+      "Describe a skill you learned recently that you are proud of.",
+      "Describe a place you would like to visit in the future.",
+      "Describe a person who has inspired you to achieve your goals.",
+      "Describe a memorable event from your school years."
+    ];
 
-/* ---------- Settings ---------- */
-var cfg={
-  prov:store.get("aiz_prov","anthropic"),key:store.get("aiz_key",""),
-  model:store.get("aiz_model","claude-sonnet-4-6"),url:store.get("aiz_url","https://api.openai.com/v1/chat/completions"),
-  lvl:store.get("aiz_lvl","A2")
-};
-function fillCfg(){
-  $("#prov").value=cfg.prov;$("#key").value=cfg.key;$("#model").value=cfg.model;$("#url").value=cfg.url;$("#lvl").value=cfg.lvl;
-  $("#urlWrap").style.display=cfg.prov==="openai"?"block":"none";
-}
-$("#prov").onchange=function(){
-  var o=$("#prov").value==="openai";
-  $("#urlWrap").style.display=o?"block":"none";
-  $("#model").value=o?"gpt-4o-mini":"claude-sonnet-4-6";
-};
-$("#setBtn").onclick=function(){fillCfg();$("#dlg").showModal()};
-$("#save").onclick=function(){
-  cfg.prov=$("#prov").value;cfg.key=$("#key").value.trim();cfg.model=$("#model").value.trim();
-  cfg.url=$("#url").value.trim();cfg.lvl=$("#lvl").value;
-  store.set("aiz_prov",cfg.prov);store.set("aiz_key",cfg.key);store.set("aiz_model",cfg.model);
-  store.set("aiz_url",cfg.url);store.set("aiz_lvl",cfg.lvl);
-  $("#dlg").close();
-};
-$("#clr").onclick=function(){hist=[];$("#msgs").innerHTML="";welcome();$("#dlg").close()};
+    // Speech Recognition Setup
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = true;
+      recognition.continuous = false;
 
-/* ---------- Chat ---------- */
-var hist=[];var busy=false;
-function system(){
-  return "Sening isming AIZ. Sen o'zbek tilida so'zlashuvchilarga ingliz tilini o'rgatadigan do'stona repetitorsan. "+
-  "Foydalanuvchi darajasi: "+cfg.lvl+". Tushuntirishlarni o'zbek tilida (lotin yozuvida) ber, misollar va mashq gaplarini inglizcha yoz va o'zbekcha tarjimasini qo'sh. "+
-  "Foydalanuvchi inglizcha yozsa, xatolarini yumshoq tuzat: to'g'ri variantni ko'rsat va nima uchun ekanini qisqa tushuntir. "+
-  "Javoblar qisqa va aniq bo'lsin. Ingliz tilidan tashqari mavzularda ham yordam ber, lekin suhbatni imkon qadar ingliz tilini mashq qilishga yo'nalt. Oxirida ba'zan bitta kichik savol yoki mashq taklif qil.";
-}
-function add(role,text){
-  var d=document.createElement("div");d.className="m "+(role==="user"?"u":"a");d.textContent=text;
-  if(role!=="user"&&text){
-    var b=document.createElement("button");b.className="ghost sp2";b.textContent="Eshitish";
-    b.onclick=function(){say(pickEnglish(text))};d.appendChild(document.createElement("br"));d.appendChild(b);
-  }
-  $("#msgs").appendChild(d);$("#msgs").scrollTop=1e9;return d;
-}
-function pickEnglish(t){
-  var lines=t.split("\n").filter(function(l){return /[A-Za-z]/.test(l)&&!/[ʻʼ'’]?(o'|g'|sh|ch)\b/i.test(l)&&!/\b(bu|va|uchun|bilan|emas|qanday)\b/i.test(l)});
-  return (lines.length?lines.join(". "):t).replace(/[*_#`]/g,"").slice(0,600);
-}
-function welcome(){
-  add("assistant","Salom! Men AIZ — ingliz tili bo'yicha shaxsiy yordamchingizman. Savol bering, inglizcha yozing yoki quyidagi mavzulardan birini tanlang.");
-}
-var starters=["Present Simple'ni tushuntir","Menga 5 ta yangi so'z o'rgat","Mening gapimni tekshir: I go to school yesterday","Kundalik suhbat mashq qilaylik"];
-starters.forEach(function(s){
-  var b=document.createElement("button");b.textContent=s;
-  b.onclick=function(){$("#inp").value=s;send()};$("#chips").appendChild(b);
-});
-async function send(){
-  var text=$("#inp").value.trim();if(!text||busy)return;
-  if(!cfg.key){add("assistant","Suhbat uchun avval Sozlamalar'da API kalitni kiriting. So'zlar va Test bo'limlari kalitsiz ishlaydi.");return}
-  $("#inp").value="";busy=true;$("#chips").style.display="none";
-  add("user",text);hist.push({role:"user",content:text});
-  var ph=add("assistant","");ph.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';
-  try{
-    var reply=await ask();
-    hist.push({role:"assistant",content:reply});
-    ph.remove();add("assistant",reply);
-  }catch(e){
-    ph.remove();hist.pop();
-    add("assistant","Xatolik: "+e.message+"\nAPI kalit, model nomi va internetni tekshiring.");
-  }
-  busy=false;
-}
-async function ask(){
-  var msgs=hist.slice(-20),res,data;
-  if(cfg.prov==="anthropic"){
-    res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{
-      "Content-Type":"application/json","x-api-key":cfg.key,"anthropic-version":"2023-06-01",
-      "anthropic-dangerous-direct-browser-access":"true"},
-      body:JSON.stringify({model:cfg.model,max_tokens:1000,system:system(),messages:msgs})});
-    data=await res.json();
-    if(!res.ok)throw new Error((data.error&&data.error.message)||res.status);
-    return data.content.map(function(c){return c.text||""}).join("");
-  }
-  res=await fetch(cfg.url,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+cfg.key},
-    body:JSON.stringify({model:cfg.model,max_tokens:1000,messages:[{role:"system",content:system()}].concat(msgs)})});
-  data=await res.json();
-  if(!res.ok)throw new Error((data.error&&data.error.message)||res.status);
-  return data.choices[0].message.content;
-}
-$("#send").onclick=send;
-$("#inp").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+      recognition.onstart = () => {
+        isListening = true;
+        updateOrbState('listening', 'Sizni tinglayapman...', 'Gapiring (Ingliz tilida)');
+      };
 
-/* ---------- Words ---------- */
-var W=[["apple","olma"],["water","suv"],["house","uy"],["friend","do'st"],["book","kitob"],["teacher","o'qituvchi"],["family","oila"],["city","shahar"],["morning","ertalab"],["night","tun"],["happy","xursand"],["big","katta"],["small","kichik"],["fast","tez"],["slow","sekin"],["learn","o'rganmoq"],["speak","gapirmoq"],["listen","tinglamoq"],["write","yozmoq"],["read","o'qimoq"],["work","ishlamoq"],["travel","sayohat qilmoq"],["market","bozor"],["weather","ob-havo"],["important","muhim"],["difficult","qiyin"],["easy","oson"],["beautiful","chiroyli"],["delicious","mazali"],["tomorrow","ertaga"]];
-var known=JSON.parse(store.get("aiz_known","[]"));
-var order=[],ci=0,flipped=false;
-function buildOrder(){order=W.map(function(_,i){return i}).filter(function(i){return known.indexOf(i)<0});if(!order.length){known=[];store.set("aiz_known","[]");order=W.map(function(_,i){return i})}ci=0;flipped=false;drawCard()}
-function drawCard(){
-  var w=W[order[ci]];
-  $("#cNum").textContent=(ci+1)+" / "+order.length;
-  $("#cKnown").textContent="Bilganlar: "+known.length+" / "+W.length;
-  $("#fc").innerHTML=flipped?'<div class="t">'+w[1]+'</div><div class="h">'+w[0]+'</div>':'<div class="w">'+w[0]+'</div><div class="h">Tarjimasini ko\'rish uchun bosing</div>';
-}
-function flip(){flipped=!flipped;drawCard()}
-$("#fc").onclick=flip;
-$("#fc").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
-$("#cSay").onclick=function(){say(W[order[ci]][0])};
-$("#cAgain").onclick=function(){var x=order.splice(ci,1)[0];order.push(x);if(ci>=order.length)ci=0;flipped=false;drawCard()};
-$("#cKnow").onclick=function(){
-  var x=order[ci];if(known.indexOf(x)<0)known.push(x);store.set("aiz_known",JSON.stringify(known));
-  order.splice(ci,1);if(!order.length){buildOrder();return}
-  if(ci>=order.length)ci=0;flipped=false;drawCard();
-};
+      recognition.onresult = (event) => {
+        let interim = '';
+        let finalTranscript = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+          } else {
+            interim += event.results[i][0].transcript;
+          }
+        }
+        document.getElementById('live-interim').textContent = interim || finalTranscript;
+        if (finalTranscript.trim()) {
+          document.getElementById('live-interim').textContent = '';
+          processUserMessage(finalTranscript.trim());
+        }
+      };
 
-/* ---------- Quiz ---------- */
-var qState=null;
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function newQuiz(){qState={qs:shuffle(W).slice(0,10),i:0,score:0,done:false};drawQ()}
-function drawQ(){
-  var s=qState,box=$("#qBox");
-  if(s.i>=s.qs.length){
-    box.innerHTML='<div class="big">'+s.score+' / '+s.qs.length+'</div><p style="text-align:center">'+
-      (s.score>=8?"Ajoyib natija!":s.score>=5?"Yaxshi, yana mashq qiling.":"Hali mashq kerak, So'zlar bo'limida takrorlang.")+
-      '</p><div class="row"><button id="again">Qayta boshlash</button></div>';
-    $("#again").onclick=newQuiz;return;
-  }
-  var q=s.qs[s.i],wrong=shuffle(W.filter(function(w){return w[0]!==q[0]})).slice(0,3),opts=shuffle(wrong.concat([q]));
-  box.innerHTML='<div class="cnt"><span>Savol '+(s.i+1)+' / '+s.qs.length+'</span><span>Ball: '+s.score+'</span></div>'+
-    '<div class="q">'+q[0]+'</div><div class="row" style="margin:0 0 14px"><button class="ghost" id="qSay">Eshitish</button></div>'+
-    opts.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+o[1]+'</button>'}).join("");
-  $("#qSay").onclick=function(){say(q[0])};
-  box.querySelectorAll(".opt").forEach(function(b){
-    b.onclick=function(){
-      var ok=opts[+b.dataset.k][0]===q[0];
-      box.querySelectorAll(".opt").forEach(function(x){x.disabled=true;if(opts[+x.dataset.k][0]===q[0])x.classList.add("ok")});
-      if(!ok)b.classList.add("no");else s.score++;
-      setTimeout(function(){s.i++;drawQ()},900);
-    };
-  });
-}
+      recognition.onerror = (e) => {
+        isListening = false;
+        if (isCallActive && !isSpeaking && e.error === 'no-speech') {
+          startListening();
+        } else {
+          updateOrbState('idle', 'Ovoz eshitilmadi', 'Qayta urinish uchun bosing');
+        }
+      };
 
-welcome();buildOrder();
-})();
-</script>
+      recognition.onend = () => {
+        isListening = false;
+        if (isCallActive && !isSpeaking && document.getElementById('status-text').textContent === 'Sizni tinglayapman...') {
+          setTimeout(() => { if (isCallActive && !isSpeaking) startListening(); }, 300);
+        }
+      };
+    }
+
+    // Voices Setup
+    function loadVoices() {
+      const select = document.getElementById('voice-select');
+      const voices = speechSynthesis.getVoices().filter(v => v.lang.startsWith('en'));
+      select.innerHTML = voices.map((v, idx) => `<option value="${v.name}">${v.name} (${v.lang})</option>`).join('');
+      const preferred = voices.find(v => v.name.includes('Google UK English') || v.name.includes('Daniel') || v.name.includes('Natural'));
+      if (preferred) select.value = preferred.name;
+    }
+    speechSynthesis.onvoiceschanged = loadVoices;
+    loadVoices();
+
+    // UI Helpers
+    function updateApiBadge() {
+      const label = document.getElementById('api-status-label');
+      label.textContent = apiKey ? 'API Ulangan ✓' : 'API Kalit';
+    }
+    updateApiBadge();
+
+    function updateOrbState(state, statusMsg, subMsg) {
+      const orb = document.getElementById('voice-orb');
+      const dot = document.getElementById('status-dot');
+      const status = document.getElementById('status-text');
+      const icon = document.getElementById('orb-icon');
+      const label = document.getElementById('orb-label');
+      const sub = document.getElementById('orb-sub');
+
+      orb.classList.remove('orb-listening', 'orb-speaking', 'orb-thinking');
+      status.textContent = statusMsg;
+      sub.textContent = subMsg;
+
+      if (state === 'listening') {
+        orb.classList.add('orb-listening');
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping';
+        icon.textContent = '🎧';
+        label.textContent = 'Listening...';
+      } else if (state === 'speaking') {
+        orb.classList.add('orb-speaking');
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse';
+        icon.textContent = '🗣️';
+        label.textContent = 'AIZ Speaking';
+      } else if (state === 'thinking') {
+        orb.classList.add('orb-thinking');
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-bounce';
+        icon.textContent = '⚡';
+        label.textContent = 'Thinking...';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-zinc-500';
+        icon.textContent = '🎙️';
+        label.textContent = isCallActive ? 'Active' : 'Boshlash';
+      }
+    }
+
+    function setPart(part) {
+      currentPart = part;
+      document.querySelectorAll('.part-btn').forEach(btn => {
+        btn.className = 'part-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition';
+      });
+      document.getElementById(`btn-${part}`).className = 'part-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition';
+      document.getElementById('cue-card-box').classList.toggle('hidden', part !== 'part2');
+    }
+
+    function newCueCard() {
+      const random = cueCards[Math.floor(Math.random() * cueCards.length)];
+      document.getElementById('cue-card-topic').textContent = random;
+    }
+
+    function startCueTimer(seconds) {
+      clearInterval(timerInterval);
+      let remaining = seconds;
+      const display = document.getElementById('timer-display');
+      timerInterval = setInterval(() => {
+        const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const s = String(remaining % 60).padStart(2, '0');
+        display.textContent = `${m}:${s}`;
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          speakText("Time is up. Let's move on to a follow-up question.");
+        }
+        remaining--;
+      }, 1000);
+    }
+
+    function toggleExamMode() {
+      examMode = !examMode;
+      const btn = document.getElementById('exam-mode-btn');
+      btn.textContent = examMode ? '🙈 Matn: Yashirin' : '👁️ Matn: Ochiq';
+      document.querySelectorAll('.ai-msg-text').forEach(el => {
+        el.classList.toggle('blur-sm', examMode);
+      });
+    }
+
+    // Live Call Loop
+    function toggleLiveCall() {
+      if (!SpeechRecognition) {
+        alert("Brauzeringiz ovozli tanishni qo'llab-quvvatlamaydi. Iltimos Google Chrome dan foydalaning.");
+        return;
+      }
+      isCallActive = !isCallActive;
+      const btnText = document.getElementById('call-btn-text');
+      const btn = document.getElementById('call-btn');
+
+      if (isCallActive) {
+        btnText.textContent = 'Qo‘ng‘iroqni Tugatish';
+        btn.className = 'px-6 py-3 rounded-2xl font-semibold text-sm bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-500/25 transition flex items-center gap-2';
+        if (conversation.length === 0) {
+          const intro = currentPart === 'part1'
+            ? "Good day! Welcome to your IELTS Speaking test. Let's start with Part 1. Could you tell me your full name and where you are from?"
+            : currentPart === 'part2'
+            ? "Now let's move to Part 2. Look at your cue card on the screen. Take a moment and speak about the topic when you're ready."
+            : currentPart === 'part3'
+            ? "Welcome to Part 3. Let's discuss some deeper questions. How has modern technology changed the way people communicate in your country?"
+            : "Hey! I'm AIZ AI. What would you like to practice or talk about today?";
+          addMessage('ai', intro);
+          speakText(intro);
+        } else {
+          startListening();
+        }
+      } else {
+        btnText.textContent = 'Jonli Suhbatni Boshlash';
+        btn.className = 'px-6 py-3 rounded-2xl font-semibold text-sm bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-lg shadow-indigo-500/25 transition flex items-center gap-2';
+        stopSpeaking();
+        if (recognition) recognition.stop();
+        updateOrbState('idle', 'Suhbat to‘xtatildi', 'Bosib qayta boshlang');
+      }
+    }
+
+    function startListening() {
+      if (!recognition || isSpeaking) return;
+      try { recognition.start(); } catch (e) {}
+    }
+
+    function stopSpeaking() {
+      speechSynthesis.cancel();
+      isSpeaking = false;
+      if (isCallActive) startListening();
+      else updateOrbState('idle', 'Tayyor', 'Bosib gapiring');
+    }
+
+    function speakText(text) {
+      speechSynthesis.cancel();
+      const cleanText = text.replace(/[*#_`]/g, '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      const selectedVoiceName = document.getElementById('voice-select').value;
+      const voices = speechSynthesis.getVoices();
+      const chosen = voices.find(v => v.name === selectedVoiceName);
+      if (chosen) utterance.voice = chosen;
+      utterance.rate = parseFloat(document.getElementById('voice-rate').value || '1.0');
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        if (recognition && isListening) recognition.stop();
+        updateOrbState('speaking', 'AIZ AI gapirmoqda...', 'Tinglang');
+      };
+
+      utterance.onend = () => {
+        isSpeaking = false;
+        if (isCallActive) {
+          startListening();
+        } else {
+          updateOrbState('idle', 'Tayyor', 'Bosib gapiring');
+        }
+      };
+
+      speechSynthesis.speak(utterance);
+    }
+
+    // Chat & Gemini API Integration
+    function addMessage(role, text) {
+      const feed = document.getElementById('chat-feed');
+      const wrapper = document.createElement('div');
+      if (role === 'user') {
+        wrapper.className = 'p-3.5 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 text-white ml-8';
+        wrapper.innerHTML = `<div class="text-[11px] font-bold text-emerald-400 mb-1">You</div><div>${escapeHtml(text)}</div>`;
+      } else {
+        wrapper.className = 'p-3.5 rounded-2xl bg-zinc-800/70 border border-zinc-700/50 text-zinc-200 mr-6';
+        wrapper.innerHTML = `<div class="text-[11px] font-bold text-indigo-400 mb-1">AIZ AI (Examiner)</div><div class="ai-msg-text ${examMode ? 'blur-sm' : ''} transition">${escapeHtml(text)}</div>`;
+      }
+      feed.appendChild(wrapper);
+      feed.scrollTop = feed.scrollHeight;
+      document.getElementById('msg-count').textContent = `${conversation.length + 1} xabar`;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function handleTextSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('text-input');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      processUserMessage(val);
+    }
+
+    async function processUserMessage(userText) {
+      addMessage('user', userText);
+      conversation.push({ role: 'user', parts: [{ text: userText }] });
+      updateOrbState('thinking', 'AIZ AI o‘ylamoqda...', 'Javob tayyorlanmoqda');
+
+      const systemInstruction = `You are AIZ AI, a friendly yet realistic IELTS Speaking Examiner (similar to IELTS.gg). 
+Current mode: ${currentPart.toUpperCase()}.
+Keep your spoken responses concise, natural, and conversational (2 to 4 sentences max) so live voice dialogue flows smoothly.
+- In Part 1: Ask everyday questions (hometown, studies, hobbies, daily routine) one at a time.
+- In Part 2: Listen to their long turn about "${document.getElementById('cue-card-topic').textContent}", give brief encouraging feedback, and ask 1 rounding-off question.
+- In Part 3: Ask abstract, analytical follow-up questions.
+- In Free Talk: Chat naturally in English and gently upgrade 1 phrase if needed.
+Never use markdown symbols or bullet points because your response is read aloud via Text-to-Speech.`;
+
+      try {
+        let aiReply = '';
+        if (!apiKey) {
+          // Offline / Fallback Examiner Mode
+          const fallbacks = [
+            "That's very interesting! Could you elaborate a bit more on why you feel that way?",
+            "I see. How has that changed for you over the past few years?",
+            "Good point. Do you think most young people in your country share that opinion?",
+            "Thank you for sharing that. Let's move on: what do you usually enjoy doing in your free time?"
+          ];
+          aiReply = fallbacks[conversation.length % fallbacks.length] + " (Eslatma: To'liq AI uchun yuqoridan Gemini API kalit kiriting)";
+        } else {
+          const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              system_instruction: { parts: [{ text: systemInstruction }] },
+              contents: conversation
+            })
+          });
+          const data = await response.json();
+          if (data.error) throw new Error(data.error.message);
+          aiReply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Could you please repeat that?";
+        }
+
+        conversation.push({ role: 'model', parts: [{ text: aiReply }] });
+        addMessage('ai', aiReply);
+        speakText(aiReply);
+      } catch (err) {
+        const errMsg = "API xatoligi yuz berdi: " + err.message;
+        addMessage('ai', errMsg);
+        updateOrbState('idle', 'Xatolik', 'API kalitni tekshiring');
+      }
+    }
+
+    async function evaluateSession() {
+      const modal = document.getElementById('score-modal');
+      const content = document.getElementById('score-content');
+      modal.classList.remove('hidden');
+
+      if (conversation.length < 2) {
+        content.innerHTML = "<p class='text-amber-400'>Baholash uchun avval kamida 2–3 ta savolga javob bering.</p>";
+        return;
+      }
+      if (!apiKey) {
+        content.innerHTML = "<p class='text-amber-400'>Aniq IELTS Band Score tahlili uchun yuqoridagi <b>API Kalit</b> tugmasi orqali Gemini API kalitingizni kiriting.</p>";
+        return;
+      }
+
+      content.innerHTML = "<p class='animate-pulse text-indigo-400'>IELTS mezonlari bo'yicha javoblaringiz tahlil qilinmoqda...</p>";
+
+      const evalPrompt = `Analyze this IELTS Speaking candidate's responses and provide a concise, structured evaluation in English with Uzbek tips:
+1. Estimated Overall Band Score (0-9)
+2. Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation (estimated)
+3. 3 specific vocabulary/grammar upgrades based on what the user actually said.`;
+
+      try {
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [...conversation, { role: 'user', parts: [{ text: evalPrompt }] }]
+          })
+        });
+        const data = await response.json();
+        const report = data.candidates?.[0]?.content?.parts?.[0]?.text || "Tahlil yaratib bo'lmadi.";
+        content.innerHTML = `<div class="whitespace-pre-line">${escapeHtml(report)}</div>`;
+      } catch (e) {
+        content.innerHTML = `<p class="text-rose-400">Xatolik: ${escapeHtml(e.message)}</p>`;
+      }
+    }
+
+    function closeScoreModal() {
+      document.getElementById('score-modal').classList.add('hidden');
+    }
+
+    function resetChat() {
+      speechSynthesis.cancel();
+      conversation = [];
+      document.getElementById('chat-feed').innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-zinc-800/70 border border-zinc-700/50 text-zinc-200">
+          <div class="text-[11px] font-bold text-indigo-400 mb-1">AIZ AI (Examiner)</div>
+          Suhbat yangilandi. Qayta boshlash uchun <b>"Jonli Suhbatni Boshlash"</b> tugmasini bosing!
+        </div>`;
+      document.getElementById('msg-count').textContent = '0 xabar';
+    }
+
+    // Settings Modal
+    function openSettings() {
+      document.getElementById('api-key-input').value = apiKey;
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+    function closeSettings() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+    function saveSettings() {
+      apiKey = document.getElementById('api-key-input').value.trim();
+      localStorage.setItem('aiz_gemini_key', apiKey);
+      updateApiBadge();
+      closeSettings();
+    }
+  </script>
 </body>
 </html>
