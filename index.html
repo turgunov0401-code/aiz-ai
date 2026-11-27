@@ -3,117 +3,201 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AIZ AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIZ AI - Language Partner</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#101114;color:white;
+ margin:0;background:#090d18;color:white;
  font-family:Arial,sans-serif;
 }
 header{
- padding:20px;display:flex;align-items:center;
- justify-content:space-between;
- border-bottom:1px solid #292b32;
+ padding:20px;display:flex;justify-content:space-between;
+ border-bottom:1px solid #252d40;
 }
-.logo{font-size:25px;font-weight:bold}
-.logo span{color:#7c83ff}
-.tag{color:#999;font-size:12px}
-main{max-width:700px;margin:auto;padding:20px}
-h1{font-size:30px;margin-top:55px}
-.sub{color:#999;line-height:1.6}
+.logo{font-size:26px;font-weight:bold}
+.logo span{color:#8585ff}
+main{max-width:650px;margin:auto;padding:20px;text-align:center}
+h1{margin:28px 0 8px}
+.sub{color:#aab1c5;line-height:1.5}
+.robot{
+ width:190px;height:190px;margin:35px auto 20px;
+ border-radius:48%;background:linear-gradient(145deg,#e7f3ff,#8499b8);
+ box-shadow:0 0 45px #536dff66;
+ position:relative;display:flex;justify-content:center;
+ align-items:center;flex-direction:column;
+}
+.eyes{display:flex;gap:35px;margin-top:10px}
+.eye{
+ width:23px;height:29px;border-radius:50%;
+ background:#253d72;box-shadow:0 0 12px #536dff;
+}
+.mouth{
+ width:45px;height:12px;border-radius:20px;
+ background:#24365f;margin-top:22px;
+}
+.robot.talking .mouth{
+ animation:talk .25s infinite alternate;
+}
+.robot.listening{
+ box-shadow:0 0 55px #48d6ff;
+}
+@keyframes talk{
+ from{height:5px;width:30px}
+ to{height:25px;width:42px}
+}
+.status{color:#aab1c5;margin:15px}
 .chat{
- margin-top:35px;min-height:300px;
- padding:16px;border:1px solid #30323a;
- border-radius:18px;background:#17191f;
+ background:#151c2c;border:1px solid #303a52;
+ border-radius:18px;padding:15px;text-align:left;
+ min-height:130px;max-height:260px;overflow:auto;
 }
-.message{
- padding:13px 15px;border-radius:15px;
- margin:12px 0;line-height:1.5;
- max-width:90%;
+.msg{padding:12px;margin:8px 0;border-radius:13px;line-height:1.5}
+.bot{background:#27334a}
+.user{background:#5154b8;text-align:right}
+.controls{display:flex;gap:9px;margin-top:15px}
+input,select{
+ min-width:0;width:100%;padding:14px;
+ border-radius:12px;border:1px solid #39445c;
+ background:#171f31;color:white;font-size:15px;
 }
-.bot{background:#292c36;color:#eee}
-.user{background:#555ce8;margin-left:auto}
-.controls{display:flex;gap:8px;margin-top:15px}
-select,input{
- background:#22252d;color:white;
- border:1px solid #3b3e48;border-radius:12px;
- padding:13px;font-size:15px;
-}
-input{width:100%;min-width:0}
 button{
- background:#676cff;color:white;border:0;
- border-radius:12px;padding:13px 17px;
- font-size:15px;cursor:pointer;
+ border:0;border-radius:12px;padding:14px;
+ background:#6669f5;color:white;font-size:16px;
 }
-.send{font-weight:bold}
-footer{text-align:center;color:#777;font-size:12px;margin:25px}
+#mic{width:58px;font-size:22px}
+#send{width:58px}
+footer{color:#737d94;font-size:12px;margin:25px}
 </style>
 </head>
 <body>
 <header>
  <div>
   <div class="logo">AIZ <span>AI</span></div>
-  <div class="tag">YOUR AI ASSISTANT</div>
+  <small>YOUR LANGUAGE PARTNER</small>
  </div>
- <div>✦</div>
+ <div>🌍</div>
 </header>
 
 <main>
- <h1>How can I help you?</h1>
- <p class="sub">
-  Welcome to AIZ AI. Your multilingual assistant
-  for learning, creativity and everyday questions.
- </p>
+ <h1>Let's talk together!</h1>
+ <p class="sub">Your personal multilingual AI language partner.</p>
+
+ <div class="robot" id="robot">
+  <div class="eyes">
+   <div class="eye"></div>
+   <div class="eye"></div>
+  </div>
+  <div class="mouth"></div>
+ </div>
+
+ <div class="status" id="status">Hello! Men AIZ AI robotman.</div>
 
  <div class="chat" id="chat">
-  <div class="message bot">
-   Salom! Men AIZ AI. Sizga qanday yordam bera olaman?
+  <div class="msg bot">
+   Salom! Men bilan o‘zbekcha, inglizcha yoki ruscha suhbatlashing!
   </div>
  </div>
 
  <div class="controls">
-  <select id="language">
-   <option value="Uzbek">O‘zbekcha</option>
-   <option value="English">English</option>
-   <option value="Russian">Русский</option>
+  <select id="lang">
+   <option value="uz-UZ">O‘zbekcha</option>
+   <option value="en-US">English</option>
+   <option value="ru-RU">Русский</option>
   </select>
  </div>
 
  <div class="controls">
-  <input id="message" placeholder="Ask AIZ AI anything...">
-  <button class="send" onclick="sendMessage()">➤</button>
+  <input id="message" placeholder="Bu yerga yozing...">
+  <button id="send" onclick="sendMessage()">➤</button>
+  <button id="mic" onclick="listen()">🎙️</button>
  </div>
- <footer>AIZ AI · Your ideas, your intelligence</footer>
+
+ <footer>AIZ AI · Learn languages through conversation</footer>
 </main>
 
 <script>
+const robot=document.getElementById("robot");
+const chat=document.getElementById("chat");
+const statusText=document.getElementById("status");
+
+function addMessage(text,type){
+ const el=document.createElement("div");
+ el.className="msg "+type;
+ el.textContent=text;
+ chat.appendChild(el);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  statusText.textContent="Ovozli javob bu brauzerda mavjud emas.";
+  return;
+ }
+ speechSynthesis.cancel();
+ const voice=new SpeechSynthesisUtterance(text);
+ voice.lang=document.getElementById("lang").value;
+ voice.onstart=()=>{
+  robot.classList.add("talking");
+  statusText.textContent="AIZ AI gapiryapti...";
+ };
+ voice.onend=()=>{
+  robot.classList.remove("talking");
+  statusText.textContent="Suhbatga tayyorman!";
+ };
+ speechSynthesis.speak(voice);
+}
+
 function sendMessage(){
  const input=document.getElementById("message");
- const chat=document.getElementById("chat");
- const lang=document.getElementById("language").value;
- const value=input.value.trim();
- if(!value)return;
+ const text=input.value.trim();
+ if(!text)return;
 
- const user=document.createElement("div");
- user.className="message user";
- user.textContent=value;
- chat.appendChild(user);
+ addMessage(text,"user");
+ input.value="";
 
- const bot=document.createElement("div");
- bot.className="message bot";
+ const lang=document.getElementById("lang").value;
+ let answer="Men hozir demo rejimidaman. Haqiqiy AI suhbatini keyingi bosqichda ulaymiz.";
 
- if(lang==="Uzbek"){
-  bot.textContent="Xabaringiz qabul qilindi! Hozircha men demo rejimida ishlayapman. Haqiqiy AI imkoniyatlarini keyingi bosqichda ulaymiz.";
- }else if(lang==="English"){
-  bot.textContent="Your message has been received! I am currently in demo mode. Real AI features will be connected in a later step.";
- }else{
-  bot.textContent="Ваше сообщение получено! Сейчас я работаю в демонстрационном режиме. Настоящий ИИ подключим на следующем этапе.";
+ if(lang==="uz-UZ"){
+  answer="Xabaringizni oldim! Men hozir demo rejimidaman. Keyingi bosqichda siz bilan haqiqiy suhbatlashishni o‘rganaman.";
+ }
+ if(lang==="en-US"){
+  answer="I received your message! I am currently in demo mode. Real AI conversation will be added in the next stage.";
+ }
+ if(lang==="ru-RU"){
+  answer="Я получил ваше сообщение! Сейчас я работаю в демо-режиме.";
  }
 
- chat.appendChild(bot);
- input.value="";
- chat.scrollTop=chat.scrollHeight;
+ addMessage(answer,"bot");
+ speak(answer);
+}
+
+function listen(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  statusText.textContent="Ovozli tanish bu brauzerda qo‘llab-quvvatlanmaydi.";
+  return;
+ }
+ const recognition=new SpeechRecognition();
+ recognition.lang=document.getElementById("lang").value;
+ recognition.interimResults=false;
+ recognition.onstart=()=>{
+  robot.classList.add("listening");
+  statusText.textContent="Sizni tinglayapman...";
+ };
+ recognition.onend=()=>{
+  robot.classList.remove("listening");
+  statusText.textContent="Suhbatga tayyorman!";
+ };
+ recognition.onresult=(event)=>{
+  document.getElementById("message").value=event.results[0][0].transcript;
+  sendMessage();
+ };
+ recognition.onerror=()=>{
+  statusText.textContent="Mikrofonga ruxsat berilganini tekshiring.";
+ };
+ recognition.start();
 }
 </script>
 </body>
