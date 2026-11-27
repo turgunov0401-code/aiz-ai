@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIZ AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101114;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;display:flex;align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #292b32;
+}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#7c83ff}
+.tag{color:#999;font-size:12px}
+main{max-width:700px;margin:auto;padding:20px}
+h1{font-size:30px;margin-top:55px}
+.sub{color:#999;line-height:1.6}
+.chat{
+ margin-top:35px;min-height:300px;
+ padding:16px;border:1px solid #30323a;
+ border-radius:18px;background:#17191f;
+}
+.message{
+ padding:13px 15px;border-radius:15px;
+ margin:12px 0;line-height:1.5;
+ max-width:90%;
+}
+.bot{background:#292c36;color:#eee}
+.user{background:#555ce8;margin-left:auto}
+.controls{display:flex;gap:8px;margin-top:15px}
+select,input{
+ background:#22252d;color:white;
+ border:1px solid #3b3e48;border-radius:12px;
+ padding:13px;font-size:15px;
+}
+input{width:100%;min-width:0}
+button{
+ background:#676cff;color:white;border:0;
+ border-radius:12px;padding:13px 17px;
+ font-size:15px;cursor:pointer;
+}
+.send{font-weight:bold}
+footer{text-align:center;color:#777;font-size:12px;margin:25px}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">AIZ <span>AI</span></div>
+  <div class="tag">YOUR AI ASSISTANT</div>
+ </div>
+ <div>✦</div>
+</header>
+
+<main>
+ <h1>How can I help you?</h1>
+ <p class="sub">
+  Welcome to AIZ AI. Your multilingual assistant
+  for learning, creativity and everyday questions.
+ </p>
+
+ <div class="chat" id="chat">
+  <div class="message bot">
+   Salom! Men AIZ AI. Sizga qanday yordam bera olaman?
+  </div>
+ </div>
+
+ <div class="controls">
+  <select id="language">
+   <option value="Uzbek">O‘zbekcha</option>
+   <option value="English">English</option>
+   <option value="Russian">Русский</option>
+  </select>
+ </div>
+
+ <div class="controls">
+  <input id="message" placeholder="Ask AIZ AI anything...">
+  <button class="send" onclick="sendMessage()">➤</button>
+ </div>
+ <footer>AIZ AI · Your ideas, your intelligence</footer>
+</main>
+
+<script>
+function sendMessage(){
+ const input=document.getElementById("message");
+ const chat=document.getElementById("chat");
+ const lang=document.getElementById("language").value;
+ const value=input.value.trim();
+ if(!value)return;
+
+ const user=document.createElement("div");
+ user.className="message user";
+ user.textContent=value;
+ chat.appendChild(user);
+
+ const bot=document.createElement("div");
+ bot.className="message bot";
+
+ if(lang==="Uzbek"){
+  bot.textContent="Xabaringiz qabul qilindi! Hozircha men demo rejimida ishlayapman. Haqiqiy AI imkoniyatlarini keyingi bosqichda ulaymiz.";
+ }else if(lang==="English"){
+  bot.textContent="Your message has been received! I am currently in demo mode. Real AI features will be connected in a later step.";
+ }else{
+  bot.textContent="Ваше сообщение получено! Сейчас я работаю в демонстрационном режиме. Настоящий ИИ подключим на следующем этапе.";
+ }
+
+ chat.appendChild(bot);
+ input.value="";
+ chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
