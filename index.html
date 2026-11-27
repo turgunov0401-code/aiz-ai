@@ -3,105 +3,92 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AIZ AI — Learn Without Limits</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIZ AI — Your AI Learning Partner</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d1b;color:#f4f7ff;font-family:Arial,sans-serif}
-header{height:72px;background:#10182b;border-bottom:1px solid #283653;display:flex;align-items:center;justify-content:space-between;padding:0 17px;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:bold}.logo span{color:#43d8ed}
-button,select,input,textarea{font:inherit}
-button{cursor:pointer}
-.profile,select{background:#172440;color:white;border:1px solid #354967;border-radius:12px;padding:11px}
-main{max-width:850px;margin:auto;padding:20px 15px 110px}
-.page{display:none}.page.active{display:block}
-h1{font-size:27px;margin-top:12px}
-p{color:#aab8ce;line-height:1.6}
-.card{background:#141e34;border:1px solid #293a59;border-radius:20px;padding:19px;margin:15px 0}
-.hero{background:linear-gradient(140deg,#182b50,#10203b 55%,#182044);text-align:center;padding:22px 12px}
-.robot{width:200px;height:220px;position:relative;margin:5px auto 15px}
-.face{position:absolute;top:40px;left:25px;width:150px;height:165px;border-radius:48% 48% 45% 45%;background:linear-gradient(130deg,#fff,#d8e5f3 55%,#9cb2ce);box-shadow:0 0 32px #31aaff55,inset -12px -8px 22px #849ab4}
-.hair{position:absolute;top:27px;left:26px;width:150px;height:70px;border-radius:70% 45% 30% 20%;background:linear-gradient(130deg,#10192a,#35465c,#10192a);transform:rotate(-5deg);z-index:2}
-.eyes{position:absolute;top:110px;left:54px;display:flex;gap:42px;z-index:3}
-.eye{width:23px;height:17px;border-radius:50%;background:radial-gradient(circle,#fff 5%,#47cfff 25%,#0757c9 75%);box-shadow:0 0 12px #21aaff}
-.nose{position:absolute;top:120px;left:98px;height:33px;border-right:3px solid #8ca3bf;border-radius:50%;z-index:3}
-.mouth{position:absolute;top:174px;left:82px;width:38px;height:8px;border-radius:50%;background:#27374f;z-index:3}
-.robot.talking .mouth{animation:talk .18s infinite alternate}
-@keyframes talk{to{height:24px;width:30px;left:86px}}
-.ear{position:absolute;top:110px;width:22px;height:40px;background:#d2e1f0;border:3px solid #91a8c3;border-radius:12px}
-.ear.left{left:14px}.ear.right{right:14px}
-.neck{width:65px;height:30px;margin:auto;background:linear-gradient(90deg,#7088a5,#fff,#7189a8)}
-.chest{width:170px;margin:auto;background:linear-gradient(90deg,#8ca4c1,#fff,#91a9c5);color:#14558d;border-radius:25px 25px 9px 9px;padding:12px;font-weight:bold;letter-spacing:3px}
-.primary{background:linear-gradient(100deg,#743cf0,#079bc9);border:0;border-radius:13px;padding:14px 18px;color:white;font-weight:bold}
-.secondary{background:#101a30;color:#dceaff;border:1px solid #3b5273;border-radius:12px;padding:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.skill{padding:18px;background:#17243d;border:1px solid #304260;border-radius:18px}
-.skill .emoji{font-size:27px}
-.skill h3{margin:10px 0 4px}
-.skill p{font-size:13px;margin:5px 0}
-.stat{background:#17243d;padding:15px;border-radius:15px}
-.stat b{font-size:25px;display:block;margin-top:8px}
-input,textarea{width:100%;background:#0c162c;border:1px solid #364b6b;border-radius:12px;padding:14px;color:white;margin:8px 0}
-.chat{background:#0c172d;border-radius:14px;padding:15px;min-height:90px;line-height:1.7;margin:15px 0}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#10182b;border-top:1px solid #2b3b59;display:flex;justify-content:space-around;padding:11px 2px calc(11px + env(safe-area-inset-bottom))}
-nav button{border:0;background:none;color:#9bacc5;font-size:11px;display:flex;flex-direction:column;gap:5px;align-items:center}
-nav strong{font-size:22px;font-weight:normal}
-nav button.active{color:#48d9ed}
-.lesson{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.lesson button{white-space:nowrap}
-small{color:#8fa6c5}
-@media(max-width:390px){nav button{font-size:10px}.card{padding:15px}.lesson{align-items:flex-start;flex-direction:column}}
+body{margin:0;background:#080d19;color:#f4f7ff;font-family:Arial,sans-serif}
+header{height:68px;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202b40;background:#0c1424;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:900;color:#62b7ff;letter-spacing:1px}
+.profile{background:#192840;border-radius:30px;padding:10px 14px;font-size:13px}
+main{max-width:1000px;margin:auto;padding:20px 15px 100px}
+h1{font-size:29px;margin:12px 0}
+h2{font-size:21px}
+.muted{color:#93a5c2;line-height:1.5}
+.panel{background:linear-gradient(145deg,#14243c,#101a2c);border:1px solid #263b59;border-radius:20px;padding:18px;margin:15px 0}
+.robot{height:290px;display:flex;justify-content:center;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse,#234c78 0%,#101b30 55%,#101827 100%);border-radius:18px}
+model-viewer{width:100%;height:100%;--poster-color:transparent}
+button,select,textarea{font:inherit}
+button{border:0;border-radius:13px;padding:13px 17px;background:#2589ed;color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#22334d;color:#eaf3ff}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:#14243a;border:1px solid #293c58;border-radius:16px;padding:17px;cursor:pointer}
+.tile b{display:block;margin:8px 0}
+.tile span{font-size:26px}
+select,textarea{width:100%;padding:13px;border-radius:12px;background:#101c30;color:white;border:1px solid #344966;margin:8px 0}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button{flex:1}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0c1424;border-top:1px solid #26364e;display:flex;justify-content:space-around;padding:10px 3px;z-index:8}
+.nav button{background:transparent;padding:9px 5px;font-size:12px;color:#a8bbd6}
+.nav button.active{color:#58b5ff}
+.page{display:none}
+.page.active{display:block}
+.question{background:#1a2b44;padding:16px;border-radius:14px;margin:12px 0;line-height:1.5}
+#chat{height:190px;overflow:auto;background:#0b1423;border-radius:14px;padding:12px;margin:12px 0}
+.msg{padding:10px 12px;border-radius:12px;margin:8px 0;max-width:90%;line-height:1.4}
+.user{background:#174d7e;margin-left:auto}
+.bot{background:#25344a}
+.small{font-size:12px;color:#8fa5c2}
+.stat{font-size:24px;font-weight:bold;color:#64baff}
+@media(max-width:500px){h1{font-size:25px}.robot{height:250px}.grid{gap:9px}.tile{padding:13px}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">AIZ<span>.AI</span></div>
- <button class="profile" onclick="page('profile')">👤 Profil</button>
+ <div class="logo">AIZ<span style="color:white">.AI</span></div>
+ <div class="profile">👤 My Profile</div>
 </header>
 
 <main>
 <section id="home" class="page active">
- <h1>Welcome to AIZ AI! 👋</h1>
- <p>Your personal AI language learning companion.</p>
- <div class="card hero">
-  <div class="robot" id="robot">
-   <div class="hair"></div>
-   <div class="ear left"></div><div class="ear right"></div>
-   <div class="face"></div>
-   <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
-   <div class="nose"></div><div class="mouth"></div>
+ <p class="muted">YOUR PERSONAL AI LEARNING PARTNER</p>
+ <h1>Welcome to AIZ AI 🚀</h1>
+ <p class="muted">Learn languages. Improve your skills. Reach your goals.</p>
+ <div class="panel">
+  <div class="robot">
+   <model-viewer
+    src="https://modelviewer.dev/shared-assets/models/RobotExpressive.glb"
+    alt="AIZ AI 3D robot"
+    camera-controls auto-rotate
+    shadow-intensity="1"
+    exposure="1.15"
+    environment-image="neutral"
+    interaction-prompt="none">
+   </model-viewer>
   </div>
-  <div class="neck"></div><div class="chest">AIZ AI</div>
-  <h2>Salom! Men AIZ AI robotiman.</h2>
-  <p>Let's learn, practice and achieve your goals together!</p>
-  <button class="primary" onclick="page('talk')">🎙 Start talking</button>
+  <h2>Meet your AI assistant</h2>
+  <p class="muted">Your learning journey starts here.</p>
+  <button onclick="showPage('talk')">Talk to AIZ AI →</button>
  </div>
  <div class="grid">
-  <div class="stat"><small>🔥 Kunlik seriya</small><b>0 kun</b></div>
-  <div class="stat"><small>🏆 Ballar</small><b>0 XP</b></div>
-  <div class="stat"><small>📚 Darslar</small><b>0</b></div>
-  <div class="stat"><small>⏱ O‘qish vaqti</small><b>0 min</b></div>
- </div>
- <h2>IELTS preparation</h2>
- <div class="grid">
-  <div class="skill" onclick="page('speaking')"><div class="emoji">🎙</div><h3>Speaking</h3><p>Practice your speaking</p></div>
-  <div class="skill" onclick="page('writing')"><div class="emoji">✍️</div><h3>Writing</h3><p>Improve your writing</p></div>
-  <div class="skill" onclick="page('reading')"><div class="emoji">📖</div><h3>Reading</h3><p>Read and understand</p></div>
-  <div class="skill" onclick="page('listening')"><div class="emoji">🎧</div><h3>Listening</h3><p>Train your listening</p></div>
+  <div class="tile"><span>🎯</span><b>IELTS Preparation</b><small class="muted">Practice all four skills</small></div>
+  <div class="tile"><span>🌍</span><b>Multilingual</b><small class="muted">Learn different languages</small></div>
+  <div class="tile"><span>🎙️</span><b>Speaking</b><small class="muted">Improve your fluency</small></div>
+  <div class="tile"><span>📈</span><b>Your progress</b><small class="muted">Keep improving every day</small></div>
  </div>
 </section>
 
 <section id="talk" class="page">
- <h1>🤖 Talk with AIZ</h1>
- <p>Choose a language and start your conversation.</p>
- <div class="card hero">
-  <div class="robot" id="robot2">
-   <div class="hair"></div><div class="face"></div>
-   <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
-   <div class="nose"></div><div class="mouth"></div>
+ <h1>Talk with AIZ AI</h1>
+ <p class="muted">Choose a language and start speaking.</p>
+ <div class="panel">
+  <div class="robot" style="height:210px">
+   <model-viewer src="https://modelviewer.dev/shared-assets/models/RobotExpressive.glb" alt="3D AIZ robot" camera-controls auto-rotate shadow-intensity="1"></model-viewer>
   </div>
-  <div class="neck"></div><div class="chest">AIZ AI</div>
-  <p id="voiceStatus">● AIZ AI is ready</p>
+  <label>Conversation language</label>
   <select id="language">
    <option value="en-US">English</option>
    <option value="uz-UZ">O‘zbekcha</option>
@@ -110,166 +97,218 @@ small{color:#8fa6c5}
    <option value="de-DE">Deutsch</option>
    <option value="fr-FR">Français</option>
   </select>
-  <br><br>
-  <button class="primary" onclick="listen()">🎙 Speak</button>
-  <button class="secondary" onclick="stop()">■ Stop</button>
-  <div class="chat" id="chat">AIZ AI: Hello! How can I help you today?</div>
-  <input id="message" placeholder="Write your message...">
-  <button class="primary" onclick="send()">Send ➤</button>
+  <div id="chat">
+   <div class="msg bot">Hello! I am AIZ AI. Let's practice together!</div>
+  </div>
+  <textarea id="message" placeholder="Write your message here..."></textarea>
+  <div class="row">
+   <button onclick="sendMessage()">Send ➤</button>
+   <button class="secondary" onclick="startVoice()">🎙️ Speak</button>
+  </div>
+  <p class="small" id="voiceStatus">Voice recognition depends on browser support.</p>
  </div>
- <p><small>Demo mode: real AI conversation will be connected separately.</small></p>
 </section>
 
 <section id="speaking" class="page">
- <h1>🎙 IELTS Speaking</h1>
- <p>Practise all three parts of the IELTS Speaking test.</p>
- <div class="card">
+ <h1>IELTS Speaking</h1>
+ <p class="muted">Practice Part 1, Part 2 and Part 3.</p>
+ <div class="panel">
   <h2>Part 1 — Introduction</h2>
-  <p>Let's talk about your hometown.</p>
-  <h3>Where are you from?</h3>
-  <textarea rows="4" placeholder="Write or prepare your answer..."></textarea>
-  <button class="primary" onclick="speak('Where are you from?')">▶ Listen to question</button>
+  <div class="question" id="speakQuestion">Do you enjoy learning English?</div>
+  <button onclick="nextQuestion()">Next question</button>
+  <button class="secondary" onclick="speakQuestion()">🔊 Listen</button>
  </div>
- <div class="card">
+ <div class="panel">
   <h2>Part 2 — Long turn</h2>
-  <p>Describe a person who has inspired you.</p>
-  <p>You should say:</p>
-  <ul><li>Who this person is</li><li>How you know them</li><li>What they have achieved</li><li>And explain why they inspire you</li></ul>
-  <button class="primary" onclick="startTimer()">Start 1-minute preparation</button>
-  <p id="timer">Ready when you are.</p>
+  <div class="question">Describe a skill you would like to learn in the future. You should say what it is, why you want to learn it, how you would learn it, and explain how it would help you.</div>
+  <p class="muted">Preparation time: 1 minute</p>
+  <button onclick="startTimer()">Start preparation</button>
+  <div class="stat" id="timer">01:00</div>
+  <textarea placeholder="Write your ideas here..."></textarea>
  </div>
- <div class="card">
+ <div class="panel">
   <h2>Part 3 — Discussion</h2>
-  <p>Why do people need role models in life?</p>
-  <textarea rows="3" placeholder="Write your answer..."></textarea>
+  <p>How has technology changed the way people learn new skills?</p>
+  <textarea placeholder="Write your answer..."></textarea>
  </div>
 </section>
 
 <section id="writing" class="page">
- <h1>✍️ IELTS Writing</h1>
- <div class="card">
-  <h2>Task 1 — Academic</h2>
-  <p>The chart below shows information about a topic. Practise describing trends and comparisons.</p>
-  <textarea rows="7" placeholder="Write your Task 1 answer here..."></textarea>
-  <button class="primary" onclick="alert('Javob yozildi. Haqiqiy AI tekshiruvi keyin ulanadi.')">Submit answer</button>
+ <h1>IELTS Writing</h1>
+ <div class="panel">
+  <h2>Task 1</h2>
+  <p class="muted">The chart below shows changes in the number of people using public transport in a city between 2010 and 2020.</p>
+  <textarea placeholder="Write your Task 1 response..."></textarea>
+  <button onclick="saveDraft('Task 1')">Save answer</button>
  </div>
- <div class="card">
-  <h2>Task 2 — Essay</h2>
-  <p>Some people believe technology makes our lives better. To what extent do you agree or disagree?</p>
-  <textarea rows="9" placeholder="Write your essay here..."></textarea>
-  <button class="primary" onclick="alert('Javob yozildi. AI baholash hali ulanmagan.')">Submit essay</button>
+ <div class="panel">
+  <h2>Task 2</h2>
+  <p>Some people believe that technology makes education better. To what extent do you agree or disagree?</p>
+  <textarea placeholder="Write your Task 2 essay..."></textarea>
+  <button onclick="saveDraft('Task 2')">Save answer</button>
  </div>
+ <p class="small">These are practice tasks. Automatic IELTS band scoring is not connected yet.</p>
 </section>
 
 <section id="reading" class="page">
- <h1>📖 IELTS Reading</h1>
- <div class="card">
-  <h2>The importance of education</h2>
-  <p>Education plays an important role in modern society. It helps people develop knowledge, improve their skills and understand the world. Technology has also changed the way students learn.</p>
-  <p>Read the passage and answer the question.</p>
-  <h3>Question 1</h3>
-  <p>What does education help people develop?</p>
-  <div id="readingOptions">
-   <button class="secondary" onclick="checkReading(false)">Only hobbies</button>
-   <button class="secondary" onclick="checkReading(true)">Knowledge and skills</button>
-   <button class="secondary" onclick="checkReading(false)">Only technology</button>
+ <h1>IELTS Reading</h1>
+ <div class="panel">
+  <h2>The importance of lifelong learning</h2>
+  <p class="muted">Learning does not end when people leave school. In a rapidly changing world, individuals need to develop new skills throughout their lives. Technology has made education more accessible, allowing people to study online and explore subjects from almost anywhere.</p>
+  <div class="question">
+   <b>Question 1</b>
+   <p>According to the passage, when does learning end?</p>
+   <label><input type="radio" name="r1" value="a"> When people leave school</label><br><br>
+   <label><input type="radio" name="r1" value="b"> It does not have to end</label><br><br>
+   <label><input type="radio" name="r1" value="c"> When people get a job</label>
   </div>
+  <button onclick="checkReading()">Check answer</button>
   <p id="readingResult"></p>
  </div>
 </section>
 
 <section id="listening" class="page">
- <h1>🎧 IELTS Listening</h1>
- <div class="card">
-  <h2>Practice 1</h2>
-  <p>Listen to the sentence and answer the question.</p>
-  <button class="primary" onclick="speak('My name is Alex. I live in London. I am a university student.')">▶ Play audio</button>
-  <h3>Where does Alex live?</h3>
-  <input id="listenAnswer" placeholder="Write your answer">
-  <button class="primary" onclick="checkListening()">Check answer</button>
+ <h1>IELTS Listening</h1>
+ <div class="panel">
+  <h2>Listening practice</h2>
+  <p class="muted">Listen to the sentence and answer the question.</p>
+  <button onclick="playListening()">▶ Play audio</button>
+  <div class="question">
+   What time does the library open?
+   <select id="listenAnswer">
+    <option value="">Choose an answer</option>
+    <option>8:00 AM</option>
+    <option>9:00 AM</option>
+    <option>10:00 AM</option>
+   </select>
+  </div>
+  <button onclick="checkListening()">Check answer</button>
   <p id="listenResult"></p>
  </div>
 </section>
 
 <section id="profile" class="page">
- <h1>👤 My Profile</h1>
- <div class="card">
-  <h2>AIZ AI learner</h2>
-  <p>Choose your English level.</p>
-  <select><option>A1 — Beginner</option><option>A2 — Elementary</option><option>B1 — Intermediate</option><option>B2 — Upper Intermediate</option><option>C1 — Advanced</option></select>
-  <p>My target IELTS score</p>
-  <select><option>Band 6.0</option><option>Band 6.5</option><option>Band 7.0</option><option>Band 7.5</option><option>Band 8.0</option><option>Band 8.5</option><option>Band 9.0</option></select>
+ <h1>My Profile</h1>
+ <div class="panel">
+  <h2>Learning profile</h2>
+  <p>Daily practice: <span class="stat" id="practiceCount">0</span></p>
+  <label>My target IELTS band</label>
+  <select id="target">
+   <option>6.0</option><option>6.5</option><option>7.0</option>
+   <option>7.5</option><option selected>8.0</option><option>8.5</option><option>9.0</option>
+  </select>
+  <p class="muted">Your goal: <b id="targetText">8.0</b></p>
+  <button onclick="saveTarget()">Save goal</button>
  </div>
 </section>
 </main>
 
-<nav>
- <button class="active" onclick="page('home',this)"><strong>⌂</strong>Home</button>
- <button onclick="page('talk',this)"><strong>🤖</strong>Talk</button>
- <button onclick="page('speaking',this)"><strong>🎙</strong>Speaking</button>
- <button onclick="page('writing',this)"><strong>✍</strong>Writing</button>
- <button onclick="page('reading',this)"><strong>📖</strong>Reading</button>
- <button onclick="page('listening',this)"><strong>🎧</strong>Listening</button>
+<nav class="nav">
+ <button class="active" onclick="showPage('home',this)">⌂<br>Home</button>
+ <button onclick="showPage('talk',this)">🎙️<br>Talk</button>
+ <button onclick="showPage('speaking',this)">🗣️<br>Speaking</button>
+ <button onclick="showPage('writing',this)">✍️<br>Writing</button>
+ <button onclick="showPage('reading',this)">📖<br>Reading</button>
+ <button onclick="showPage('listening',this)">🎧<br>Listening</button>
+ <button onclick="showPage('profile',this)">👤<br>Profile</button>
 </nav>
 
 <script>
-function page(id,btn){
- document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
  if(btn)btn.classList.add('active');
- window.scrollTo(0,0);
 }
-function speak(t){
- if(!window.speechSynthesis)return;
- speechSynthesis.cancel();
- let u=new SpeechSynthesisUtterance(t);
- u.lang=document.getElementById('language').value;
- u.onstart=()=>document.getElementById('robot2').classList.add('talking');
- u.onend=()=>document.getElementById('robot2').classList.remove('talking');
- speechSynthesis.speak(u);
+function addMessage(text,type){
+ const chat=document.getElementById('chat');
+ const div=document.createElement('div');
+ div.className='msg '+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
 }
-function send(){
- let v=document.getElementById('message').value.trim();
- if(!v)return;
- document.getElementById('chat').textContent='You: '+v+' | AIZ AI: I received your message. Real AI is not connected yet.';
- document.getElementById('message').value='';
+function reply(text){
+ const lang=document.getElementById('language').value;
+ let answer;
+ if(lang==='uz-UZ') answer="Xabaringizni oldim! Hozircha AIZ AI sinov rejimida. Haqiqiy AI javoblari keyingi bosqichda ulanadi.";
+ else if(lang==='ru-RU') answer="Я получил ваше сообщение! Сейчас AIZ AI работает в демонстрационном режиме.";
+ else answer="I received your message! AIZ AI is currently in demo mode. Real AI responses will be connected in a later step.";
+ addMessage(answer,'bot');
+ if('speechSynthesis' in window){
+  const u=new SpeechSynthesisUtterance(answer);
+  u.lang=lang;
+  speechSynthesis.speak(u);
+ }
 }
-function listen(){
- let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){document.getElementById('voiceStatus').textContent='Voice recognition is not supported in this browser.';return}
- let r=new SR();
- r.lang=document.getElementById('language').value;
- r.onstart=()=>document.getElementById('voiceStatus').textContent='Listening...';
- r.onresult=e=>{
+function sendMessage(){
+ const input=document.getElementById('message');
+ const text=input.value.trim();
+ if(!text)return;
+ addMessage(text,'user');
+ input.value='';
+ reply(text);
+}
+function startVoice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){document.getElementById('voiceStatus').textContent='Voice recognition is not supported in this browser. Try a supported browser.';return;}
+ const rec=new SR();
+ rec.lang=document.getElementById('language').value;
+ rec.onstart=()=>document.getElementById('voiceStatus').textContent='Listening...';
+ rec.onresult=e=>{
   document.getElementById('message').value=e.results[0][0].transcript;
-  send();
+  sendMessage();
  };
- r.onerror=()=>document.getElementById('voiceStatus').textContent='Microphone error';
- r.start();
+ rec.onerror=()=>document.getElementById('voiceStatus').textContent='Could not hear you. Try again.';
+ rec.onend=()=>document.getElementById('voiceStatus').textContent='Voice session ended.';
+ rec.start();
 }
-function stop(){
- speechSynthesis.cancel();
- document.getElementById('robot2').classList.remove('talking');
- document.getElementById('voiceStatus').textContent='Stopped';
+const questions=[
+"Do you enjoy learning English?",
+"What do you usually do in your free time?",
+"Do you prefer studying alone or with other people?",
+"How often do you use technology?",
+"What is your favourite subject at school?"
+];
+let qi=0;
+function nextQuestion(){qi=(qi+1)%questions.length;document.getElementById('speakQuestion').textContent=questions[qi];}
+function speakQuestion(){
+ const u=new SpeechSynthesisUtterance(document.getElementById('speakQuestion').textContent);
+ u.lang='en-US';speechSynthesis.speak(u);
 }
-function checkReading(ok){
- document.getElementById('readingResult').textContent=ok?'Correct! Well done.':'Try again.';
-}
-function checkListening(){
- let a=document.getElementById('listenAnswer').value.toLowerCase().trim();
- document.getElementById('listenResult').textContent=a.includes('london')?'Correct!':'Try again. Listen once more.';
-}
-let countdown;
+let timerInterval;
 function startTimer(){
- let n=60;clearInterval(countdown);
- document.getElementById('timer').textContent='Preparation: 60 seconds';
- countdown=setInterval(()=>{
- n--;
- document.getElementById('timer').textContent='Preparation: '+n+' seconds';
- if(n<=0){clearInterval(countdown);document.getElementById('timer').textContent='Your speaking time starts now!';}
+ clearInterval(timerInterval);
+ let sec=60;
+ document.getElementById('timer').textContent='01:00';
+ timerInterval=setInterval(()=>{
+  sec--;
+  document.getElementById('timer').textContent='00:'+String(sec).padStart(2,'0');
+  if(sec<=0){clearInterval(timerInterval);document.getElementById('timer').textContent="Time's up!";}
  },1000);
 }
+function saveDraft(task){alert(task+' answer saved in this practice session.');}
+function checkReading(){
+ const a=document.querySelector('input[name="r1"]:checked');
+ document.getElementById('readingResult').textContent=!a?'Please choose an answer.':a.value==='b'?'Correct! Well done.':'Not quite. Try reading the passage again.';
+}
+function playListening(){
+ const u=new SpeechSynthesisUtterance('The library opens at nine o’clock in the morning.');
+ u.lang='en-US';speechSynthesis.speak(u);
+}
+function checkListening(){
+ document.getElementById('listenResult').textContent=document.getElementById('listenAnswer').value==='9:00 AM'?'Correct!':'Try again.';
+}
+let count=Number(localStorage.getItem('aizPractice')||0);
+document.getElementById('practiceCount').textContent=count;
+function saveTarget(){
+ const v=document.getElementById('target').value;
+ localStorage.setItem('aizTarget',v);
+ document.getElementById('targetText').textContent=v;
+ alert('Goal saved!');
+}
+document.getElementById('target').value=localStorage.getItem('aizTarget')||'8.0';
+document.getElementById('targetText').textContent=document.getElementById('target').value;
 </script>
 </body>
 </html>
