@@ -4,200 +4,209 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AIZ AI - Language Partner</title>
+<title>AIZ AI</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#090d18;color:white;
- font-family:Arial,sans-serif;
+ margin:0;background:#050b18;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+ min-height:100vh;
 }
 header{
- padding:20px;display:flex;justify-content:space-between;
- border-bottom:1px solid #252d40;
+ padding:18px;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #18345d;
 }
-.logo{font-size:26px;font-weight:bold}
-.logo span{color:#8585ff}
-main{max-width:650px;margin:auto;padding:20px;text-align:center}
-h1{margin:28px 0 8px}
-.sub{color:#aab1c5;line-height:1.5}
+.logo{font-size:25px;font-weight:bold;color:#45aaff}
+select{
+ background:#10213a;color:white;padding:10px;
+ border:1px solid #2879ca;border-radius:12px;
+}
+.robot-area{padding:30px 15px 10px}
 .robot{
- width:190px;height:190px;margin:35px auto 20px;
- border-radius:48%;background:linear-gradient(145deg,#e7f3ff,#8499b8);
- box-shadow:0 0 45px #536dff66;
- position:relative;display:flex;justify-content:center;
- align-items:center;flex-direction:column;
+ position:relative;width:245px;height:285px;
+ margin:auto;border-radius:48% 48% 43% 43%;
+ background:linear-gradient(130deg,#fff,#b9c9dc 55%,#edf5ff);
+ box-shadow:0 0 35px #087aff88,inset -15px -10px 30px #7189a9;
+ border:4px solid #dcecff;
 }
-.eyes{display:flex;gap:35px;margin-top:10px}
+.hair{
+ position:absolute;top:-12px;left:15px;width:210px;height:65px;
+ background:linear-gradient(140deg,#111c31,#35445c,#101a2b);
+ border-radius:70% 40% 35% 25%;
+ transform:rotate(-4deg);
+}
+.ear{position:absolute;top:115px;width:23px;height:55px;
+ background:#d6e3f1;border:3px solid #829dbb;border-radius:15px}
+.ear.left{left:-17px}.ear.right{right:-17px}
+.eyes{position:absolute;top:112px;left:0;right:0;
+ display:flex;justify-content:center;gap:48px}
 .eye{
- width:23px;height:29px;border-radius:50%;
- background:#253d72;box-shadow:0 0 12px #536dff;
+ width:34px;height:25px;border-radius:50%;
+ background:radial-gradient(circle,#fff 5%,#39baff 22%,#0759d7 65%,#071d45);
+ box-shadow:0 0 15px #168bff;
+}
+.nose{
+ position:absolute;top:139px;left:115px;width:16px;height:43px;
+ border-right:3px solid #8ca4c0;border-radius:50%;
 }
 .mouth{
- width:45px;height:12px;border-radius:20px;
- background:#24365f;margin-top:22px;
+ position:absolute;top:202px;left:85px;width:75px;height:13px;
+ background:#24354c;border-radius:50%;
+ border:3px solid #708aa8;
 }
-.robot.talking .mouth{
- animation:talk .25s infinite alternate;
-}
-.robot.listening{
- box-shadow:0 0 55px #48d6ff;
+.robot.speaking .mouth{
+ animation:talk .18s infinite alternate;
 }
 @keyframes talk{
- from{height:5px;width:30px}
- to{height:25px;width:42px}
+ from{height:8px;width:65px;left:90px}
+ to{height:34px;width:52px;left:96px;border-radius:45%}
 }
-.status{color:#aab1c5;margin:15px}
+.neck{
+ width:85px;height:48px;margin:-4px auto 0;
+ background:linear-gradient(90deg,#526c8b,#e7f2ff,#607994);
+}
+.chest{
+ width:220px;height:75px;margin:auto;
+ border-radius:45% 45% 15px 15px;
+ background:linear-gradient(120deg,#fff,#879bb6,#f3f8ff);
+ border:3px solid #d5e9ff;
+ box-shadow:0 0 25px #147dff66;
+}
+.chest:after{content:"AIZ AI";display:block;padding-top:23px;
+ color:#1769b7;font-weight:bold;letter-spacing:4px}
+.status{color:#64baff;margin:20px}
 .chat{
- background:#151c2c;border:1px solid #303a52;
- border-radius:18px;padding:15px;text-align:left;
- min-height:130px;max-height:260px;overflow:auto;
+ margin:15px auto;padding:15px;width:90%;max-width:500px;
+ min-height:90px;background:#101e35;
+ border:1px solid #22548b;border-radius:18px;
+ text-align:left;line-height:1.5;
 }
-.msg{padding:12px;margin:8px 0;border-radius:13px;line-height:1.5}
-.bot{background:#27334a}
-.user{background:#5154b8;text-align:right}
-.controls{display:flex;gap:9px;margin-top:15px}
-input,select{
- min-width:0;width:100%;padding:14px;
- border-radius:12px;border:1px solid #39445c;
- background:#171f31;color:white;font-size:15px;
+.controls{
+ display:flex;gap:8px;padding:12px;
+ max-width:550px;margin:auto;
+}
+input{
+ flex:1;min-width:0;padding:15px;border-radius:14px;
+ border:1px solid #367fc4;background:#101e35;color:white;
+ font-size:16px;
 }
 button{
- border:0;border-radius:12px;padding:14px;
- background:#6669f5;color:white;font-size:16px;
+ border:0;border-radius:14px;background:#087de9;
+ color:white;padding:14px;font-size:16px;
 }
-#mic{width:58px;font-size:22px}
-#send{width:58px}
-footer{color:#737d94;font-size:12px;margin:25px}
+.mic{width:65px;border-radius:50%;font-size:24px}
+.small{font-size:12px;color:#8299b8;padding:10px}
 </style>
 </head>
 <body>
 <header>
- <div>
-  <div class="logo">AIZ <span>AI</span></div>
-  <small>YOUR LANGUAGE PARTNER</small>
- </div>
- <div>🌍</div>
+ <div class="logo">✦ AIZ AI</div>
+ <select id="lang">
+  <option value="uz-UZ">O‘zbekcha</option>
+  <option value="en-US">English</option>
+  <option value="ru-RU">Русский</option>
+ </select>
 </header>
 
-<main>
- <h1>Let's talk together!</h1>
- <p class="sub">Your personal multilingual AI language partner.</p>
-
+<div class="robot-area">
  <div class="robot" id="robot">
+  <div class="hair"></div>
+  <div class="ear left"></div>
+  <div class="ear right"></div>
   <div class="eyes">
-   <div class="eye"></div>
-   <div class="eye"></div>
+   <div class="eye"></div><div class="eye"></div>
   </div>
+  <div class="nose"></div>
   <div class="mouth"></div>
  </div>
+ <div class="neck"></div>
+ <div class="chest"></div>
+</div>
 
- <div class="status" id="status">Hello! Men AIZ AI robotman.</div>
+<div class="status" id="status">● AIZ AI tayyor</div>
+<div class="chat" id="chat">
+ <b>AIZ AI:</b> Salom! Men AIZ AI robotiman. 
+ Sen bilan suhbatlashishga tayyorman.
+</div>
 
- <div class="chat" id="chat">
-  <div class="msg bot">
-   Salom! Men bilan o‘zbekcha, inglizcha yoki ruscha suhbatlashing!
-  </div>
- </div>
-
- <div class="controls">
-  <select id="lang">
-   <option value="uz-UZ">O‘zbekcha</option>
-   <option value="en-US">English</option>
-   <option value="ru-RU">Русский</option>
-  </select>
- </div>
-
- <div class="controls">
-  <input id="message" placeholder="Bu yerga yozing...">
-  <button id="send" onclick="sendMessage()">➤</button>
-  <button id="mic" onclick="listen()">🎙️</button>
- </div>
-
- <footer>AIZ AI · Learn languages through conversation</footer>
-</main>
+<div class="controls">
+ <input id="message" placeholder="Menga xabar yoz...">
+ <button onclick="send()">➤</button>
+ <button class="mic" onclick="listen()">🎙</button>
+</div>
+<div class="small">AIZ AI • Your Smart AI Assistant</div>
 
 <script>
 const robot=document.getElementById("robot");
 const chat=document.getElementById("chat");
 const statusText=document.getElementById("status");
-
-function addMessage(text,type){
- const el=document.createElement("div");
- el.className="msg "+type;
- el.textContent=text;
- chat.appendChild(el);
- chat.scrollTop=chat.scrollHeight;
-}
+const input=document.getElementById("message");
+const lang=document.getElementById("lang");
 
 function speak(text){
  if(!("speechSynthesis" in window)){
-  statusText.textContent="Ovozli javob bu brauzerda mavjud emas.";
+  statusText.textContent="Ovozli funksiya brauzeringizda mavjud emas";
   return;
  }
  speechSynthesis.cancel();
- const voice=new SpeechSynthesisUtterance(text);
- voice.lang=document.getElementById("lang").value;
- voice.onstart=()=>{
-  robot.classList.add("talking");
-  statusText.textContent="AIZ AI gapiryapti...";
+ const speech=new SpeechSynthesisUtterance(text);
+ speech.lang=lang.value;
+ speech.rate=0.95;
+ speech.onstart=()=>{
+  robot.classList.add("speaking");
+  statusText.textContent="● AIZ AI gapiryapti...";
  };
- voice.onend=()=>{
-  robot.classList.remove("talking");
-  statusText.textContent="Suhbatga tayyorman!";
+ speech.onend=()=>{
+  robot.classList.remove("speaking");
+  statusText.textContent="● AIZ AI tayyor";
  };
- speechSynthesis.speak(voice);
+ speechSynthesis.speak(speech);
 }
 
-function sendMessage(){
- const input=document.getElementById("message");
- const text=input.value.trim();
- if(!text)return;
-
- addMessage(text,"user");
+function send(){
+ const msg=input.value.trim();
+ if(!msg)return;
+ chat.innerHTML="<b>Sen:</b> "+escapeHTML(msg)+
+ "<br><br><b>AIZ AI:</b> Javob tayyorlanmoqda...";
  input.value="";
-
- const lang=document.getElementById("lang").value;
- let answer="Men hozir demo rejimidaman. Haqiqiy AI suhbatini keyingi bosqichda ulaymiz.";
-
- if(lang==="uz-UZ"){
-  answer="Xabaringizni oldim! Men hozir demo rejimidaman. Keyingi bosqichda siz bilan haqiqiy suhbatlashishni o‘rganaman.";
+ let answer;
+ if(lang.value==="uz-UZ"){
+  answer="Xabaringni oldim! Men hozir sinov rejimidaman. Haqiqiy aqlli suhbat funksiyasini keyingi bosqichda ulaymiz.";
+ }else if(lang.value==="en-US"){
+  answer="I received your message! I am currently in demo mode. Real AI conversation will be connected in the next stage.";
+ }else{
+  answer="Я получил твоё сообщение! Сейчас я работаю в демонстрационном режиме.";
  }
- if(lang==="en-US"){
-  answer="I received your message! I am currently in demo mode. Real AI conversation will be added in the next stage.";
- }
- if(lang==="ru-RU"){
-  answer="Я получил ваше сообщение! Сейчас я работаю в демо-режиме.";
- }
-
- addMessage(answer,"bot");
+ chat.innerHTML="<b>Sen:</b> "+escapeHTML(msg)+
+ "<br><br><b>AIZ AI:</b> "+answer;
  speak(answer);
 }
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")send();
+});
 
 function listen(){
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SpeechRecognition){
-  statusText.textContent="Ovozli tanish bu brauzerda qo‘llab-quvvatlanmaydi.";
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){
+  statusText.textContent="Safari ovoz tanishni qo‘llamasligi mumkin. Xabar yozib ko‘r.";
   return;
  }
- const recognition=new SpeechRecognition();
- recognition.lang=document.getElementById("lang").value;
- recognition.interimResults=false;
- recognition.onstart=()=>{
-  robot.classList.add("listening");
-  statusText.textContent="Sizni tinglayapman...";
+ const rec=new SR();
+ rec.lang=lang.value;
+ rec.onstart=()=>statusText.textContent="● Seni tinglayapman...";
+ rec.onresult=e=>{
+  input.value=e.results[0][0].transcript;
+  send();
  };
- recognition.onend=()=>{
-  robot.classList.remove("listening");
-  statusText.textContent="Suhbatga tayyorman!";
- };
- recognition.onresult=(event)=>{
-  document.getElementById("message").value=event.results[0][0].transcript;
-  sendMessage();
- };
- recognition.onerror=()=>{
-  statusText.textContent="Mikrofonga ruxsat berilganini tekshiring.";
- };
- recognition.start();
+ rec.onerror=()=>statusText.textContent="Mikrofon ishlamadi. Ruxsatlarni tekshir.";
+ rec.onend=()=>{if(!robot.classList.contains("speaking"))statusText.textContent="● AIZ AI tayyor";};
+ rec.start();
 }
 </script>
 </body>
